@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <title>VM 2026 Scramble</title>
+
+  <meta name="theme-color" content="#2b3025">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VM Scramble">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Scorekort for 4-manns scramble.">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__title">
+      <span class="topbar__badge">VM 2026</span>
+      <h1>Scramble</h1>
+    </div>
+    <button id="menu-btn" class="icon-btn" type="button" aria-label="Meny" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <div id="menu-sheet" class="sheet-backdrop hidden" data-sheet="menu">
+    <div class="sheet">
+      <div class="sheet__handle"></div>
+      <button id="edit-players-btn" class="sheet__item" type="button">Endre spillernavn</button>
+      <button id="new-round-btn" class="sheet__item sheet__item--danger" type="button">Start ny runde</button>
+      <button class="sheet__item sheet__item--cancel" type="button" data-close-sheet>Lukk</button>
+    </div>
+  </div>
+
+  <main id="app">
+
+    <section id="setup-screen" class="screen hidden">
+      <div class="card setup-card">
+        <h2>Sett opp laget</h2>
+        <p class="muted">Navn på de fire spillerne i scramble-laget.</p>
+        <form id="setup-form">
+          <label class="field">
+            <span>Spiller 1</span>
+            <input type="text" name="p0" maxlength="24" placeholder="Spiller 1" required>
+          </label>
+          <label class="field">
+            <span>Spiller 2</span>
+            <input type="text" name="p1" maxlength="24" placeholder="Spiller 2" required>
+          </label>
+          <label class="field">
+            <span>Spiller 3</span>
+            <input type="text" name="p2" maxlength="24" placeholder="Spiller 3" required>
+          </label>
+          <label class="field">
+            <span>Spiller 4</span>
+            <input type="text" name="p3" maxlength="24" placeholder="Spiller 4" required>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Start runde</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="round-screen" class="screen hidden">
+
+      <div class="summary" id="summary">
+        <div class="summary__totals">
+          <div class="stat">
+            <span class="stat__label">Slag totalt</span>
+            <span class="stat__value" id="stat-strokes">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Par spilt</span>
+            <span class="stat__value" id="stat-par">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">+/&minus;</span>
+            <span class="stat__value stat__value--score" id="stat-score">E</span>
+          </div>
+        </div>
+        <div class="driver-tally" id="driver-tally" aria-label="Tellende utslag per spiller"></div>
+      </div>
+
+      <ol class="holes" id="holes-list"></ol>
+
+    </section>
+
+  </main>
+
+  <div id="hole-sheet" class="sheet-backdrop hidden" data-sheet="hole">
+    <div class="sheet sheet--tall">
+      <div class="sheet__handle"></div>
+      <h2 id="hole-sheet-title">Hull 1</h2>
+
+      <div class="field-group">
+        <span class="field-group__label">Par</span>
+        <div class="segmented" id="par-segmented" role="group" aria-label="Par">
+          <button type="button" class="segmented__btn" data-par="3">3</button>
+          <button type="button" class="segmented__btn" data-par="4">4</button>
+          <button type="button" class="segmented__btn" data-par="5">5</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-group__label">Tellende utslag</span>
+        <div class="driver-grid" id="driver-grid"></div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-group__label">Slag totalt på hullet</span>
+        <div class="stepper">
+          <button type="button" class="stepper__btn" id="strokes-minus" aria-label="Færre slag">&minus;</button>
+          <span class="stepper__value" id="strokes-value">4</span>
+          <button type="button" class="stepper__btn" id="strokes-plus" aria-label="Flere slag">+</button>
+        </div>
+      </div>
+
+      <div class="sheet__actions">
+        <button type="button" class="btn btn--ghost" id="hole-clear-btn">Nullstill hull</button>
+        <button type="button" class="btn btn--primary" id="hole-save-btn">Lagre</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
